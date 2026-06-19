@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport d'audit reseau</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f1419; color: #e6e6e6; margin: 0; padding: 40px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: #4fd1c5; border-bottom: 2px solid #4fd1c5; padding-bottom: 10px; }
+        .meta { color: #8a93a3; margin-bottom: 30px; font-size: 0.9em; }
+        .warning { background-color: #2d1f1f; border-left: 4px solid #e05c5c; padding: 12px 16px; margin-bottom: 30px; font-size: 0.9em; color: #f0b0b0; }
+        .summary { display: flex; gap: 20px; margin-bottom: 30px; }
+        .summary-card { background-color: #1a2129; border-radius: 8px; padding: 20px; flex: 1; text-align: center; }
+        .summary-card .number { font-size: 2em; font-weight: bold; color: #4fd1c5; }
+        .summary-card .label { color: #8a93a3; font-size: 0.85em; text-transform: uppercase; }
+        .device { background-color: #1a2129; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+        .device-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .device-header h2 { margin: 0; font-size: 1.2em; color: #ffffff; }
+        .device-ip { color: #4fd1c5; font-family: 'Consolas', monospace; }
+        .device-vendor { color: #8a93a3; font-size: 0.85em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; color: #8a93a3; font-size: 0.8em; text-transform: uppercase; padding: 8px; border-bottom: 1px solid #2a323d; }
+        td { padding: 8px; border-bottom: 1px solid #2a323d; font-size: 0.9em; }
+        .port-badge { background-color: #2d3a4d; color: #4fd1c5; padding: 2px 8px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 0.85em; }
+        .no-ports { color: #5a6472; font-style: italic; font-size: 0.9em; }
+        .risk-badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75em; text-transform: uppercase; font-weight: bold; }
+        .risk-high { background-color: #4a1f1f; color: #e05c5c; }
+        .risk-medium { background-color: #4a3a1f; color: #e0a85c; }
+        .risk-low { background-color: #1f3a2a; color: #5ce08a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Rapport d'audit de securite reseau</h1>
+        <div class="meta">
+            Reseau scanne : 192.168.1.0/24 (donnees de demonstration) &nbsp;|&nbsp; Genere le 19/06/2026 à 16:42
+        </div>
+        <div class="warning">
+            ATTENTION : Ce rapport concerne uniquement un reseau local personnel, scanne avec autorisation du proprietaire (soi-meme). A usage pedagogique et d'audit personnel uniquement.
+        </div>
+        <div class="summary">
+            <div class="summary-card">
+                <div class="number">6</div>
+                <div class="label">Appareils detectes</div>
+            </div>
+            <div class="summary-card">
+                <div class="number">11</div>
+                <div class="label">Ports ouverts (total)</div>
+            </div>
+        </div>
+        
+        <div class="device">
+            <div class="device-header">
+                <div>
+                    <h2>routeur-principal.lan</h2>
+                    <span class="device-vendor">TP-Link</span>
+                </div>
+                <span class="device-ip">192.168.1.1</span>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Protocole</th>
+                        <th>Service</th>
+                        <th>Version</th>
+                        <th>Risque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td><span class="port-badge">53</span></td>
+                        <td>tcp</td>
+                        <td>domain</td>
+                        <td>dnsmasq 2.80</td>
+                        <td><span class="risk-badge risk-low" title="Service standard, pas de risque connu particulier">low</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="port-badge">80</span></td>
+                        <td>tcp</td>
+                        <td>http</td>
+                        <td>lighttpd</td>
+                        <td><span class="risk-badge risk-low" title="Service standard, pas de risque connu particulier">low</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="port-badge">443</span></td>
+                        <td>tcp</td>
+                        <td>http</td>
+                        <td>lighttpd</td>
+                        <td><span class="risk-badge risk-low" title="Service standard, pas de risque connu particulier">low</span></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            
+        </div>
+        
+        <div class="device">
+            <div class="device-header">
+                <div>
+                    <h2>PC-BUREAU.lan</h2>
+                    <span class="device-vendor">Dell Inc.</span>
+                </div>
+                <span class="device-ip">192.168.1.15</span>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Protocole</th>
+                        <th>Service</th>
+                        <th>Version</th>
+                        <th>Risque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td><span class="port-badge">135</span></td>
+                        <td>tcp</td>
+                        <td>msrpc</td>
+                        <td>Microsoft Windows RPC</td>
+                        <td><span class="risk-badge risk-medium" title="RPC Windows — vecteur historique de propagation de malwares">medium</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="port-badge">139</span></td>
+                        <td>tcp</td>
+                        <td>netbios-ssn</td>
+                        <td>Microsoft Windows netbios-ssn</td>
+                        <td><span class="risk-badge risk-medium" title="NetBIOS — partage de fichiers Windows, souvent mal sécurisé">medium</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="port-badge">445</span></td>
+                        <td>tcp</td>
+                        <td>microsoft-ds</td>
+                        <td></td>
+                        <td><span class="risk-badge risk-high" title="SMB — exploité par WannaCry/NotPetya (2017), à surveiller de près">high</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="port-badge">3389</span></td>
+                        <td>tcp</td>
+                        <td>ms-wbt-server</td>
+                        <td>Microsoft Terminal Services</td>
+                        <td><span class="risk-badge risk-high" title="RDP — bureau à distance, cible fréquente de brute-force">high</span></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            
+        </div>
+        
+        <div class="device">
+            <div class="device-header">
+                <div>
+                    <h2>imprimante-salon.lan</h2>
+                    <span class="device-vendor">HP Inc.</span>
+                </div>
+                <span class="device-ip">192.168.1.22</span>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Protocole</th>
+                        <th>Service</th>
+                        <th>Version</th>
+                        <th>Risque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td><span class="port-badge">80</span></td>
+                        <td>tcp</td>
+                        <td>http</td>
+                        <td>HP embedded web server</td>
+                        <td><span class="risk-badge risk-low" title="Service standard, pas de risque connu particulier">low</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="port-badge">9100</span></td>
+                        <td>tcp</td>
+                        <td>jetdirect</td>
+                        <td></td>
+                        <td><span class="risk-badge risk-low" title="Service standard, pas de risque connu particulier">low</span></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            
+        </div>
+        
+        <div class="device">
+            <div class="device-header">
+                <div>
+                    <h2>smartphone-android.lan</h2>
+                    <span class="device-vendor">Samsung Electronics</span>
+                </div>
+                <span class="device-ip">192.168.1.30</span>
+            </div>
+            
+            <p class="no-ports">Aucun port ouvert detecte.</p>
+            
+        </div>
+        
+        <div class="device">
+            <div class="device-header">
+                <div>
+                    <h2>camera-exterieure.lan</h2>
+                    <span class="device-vendor">Hikvision</span>
+                </div>
+                <span class="device-ip">192.168.1.40</span>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Protocole</th>
+                        <th>Service</th>
+                        <th>Version</th>
+                        <th>Risque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td><span class="port-badge">23</span></td>
+                        <td>tcp</td>
+                        <td>telnet</td>
+                        <td></td>
+                        <td><span class="risk-badge risk-high" title="Telnet non chiffré — accès distant non sécurisé">high</span></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><span class="port-badge">554</span></td>
+                        <td>tcp</td>
+                        <td>rtsp</td>
+                        <td></td>
+                        <td><span class="risk-badge risk-low" title="Service standard, pas de risque connu particulier">low</span></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            
+        </div>
+        
+        <div class="device">
+            <div class="device-header">
+                <div>
+                    <h2>TV-salon.lan</h2>
+                    <span class="device-vendor">Samsung Electronics</span>
+                </div>
+                <span class="device-ip">192.168.1.50</span>
+            </div>
+            
+            <p class="no-ports">Aucun port ouvert detecte.</p>
+            
+        </div>
+        
+    </div>
+</body>
+</html>

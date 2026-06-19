@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport d'audit reseau</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f1419; color: #e6e6e6; margin: 0; padding: 40px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: #4fd1c5; border-bottom: 2px solid #4fd1c5; padding-bottom: 10px; }
+        .meta { color: #8a93a3; margin-bottom: 30px; font-size: 0.9em; }
+        .warning { background-color: #2d1f1f; border-left: 4px solid #e05c5c; padding: 12px 16px; margin-bottom: 30px; font-size: 0.9em; color: #f0b0b0; }
+        .summary { display: flex; gap: 20px; margin-bottom: 30px; }
+        .summary-card { background-color: #1a2129; border-radius: 8px; padding: 20px; flex: 1; text-align: center; }
+        .summary-card .number { font-size: 2em; font-weight: bold; color: #4fd1c5; }
+        .summary-card .label { color: #8a93a3; font-size: 0.85em; text-transform: uppercase; }
+        .device { background-color: #1a2129; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+        .device-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .device-header h2 { margin: 0; font-size: 1.2em; color: #ffffff; }
+        .device-ip { color: #4fd1c5; font-family: 'Consolas', monospace; }
+        .device-vendor { color: #8a93a3; font-size: 0.85em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; color: #8a93a3; font-size: 0.8em; text-transform: uppercase; padding: 8px; border-bottom: 1px solid #2a323d; }
+        td { padding: 8px; border-bottom: 1px solid #2a323d; font-size: 0.9em; }
+        .port-badge { background-color: #2d3a4d; color: #4fd1c5; padding: 2px 8px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 0.85em; }
+        .no-ports { color: #5a6472; font-style: italic; font-size: 0.9em; }
+        .risk-badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75em; text-transform: uppercase; font-weight: bold; }
+        .risk-high { background-color: #4a1f1f; color: #e05c5c; }
+        .risk-medium { background-color: #4a3a1f; color: #e0a85c; }
+        .risk-low { background-color: #1f3a2a; color: #5ce08a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Rapport d'audit de securite reseau</h1>
+        <div class="meta">
+            Reseau scanne : {{ network_range }} &nbsp;|&nbsp; Genere le {{ scan_date }}
+        </div>
+        <div class="warning">
+            ATTENTION : Ce rapport concerne uniquement un reseau local personnel, scanne avec autorisation du proprietaire (soi-meme). A usage pedagogique et d'audit personnel uniquement.
+        </div>
+        <div class="summary">
+            <div class="summary-card">
+                <div class="number">{{ devices|length }}</div>
+                <div class="label">Appareils detectes</div>
+            </div>
+            <div class="summary-card">
+                <div class="number">{{ total_open_ports }}</div>
+                <div class="label">Ports ouverts (total)</div>
+            </div>
+        </div>
+        {% for device in devices %}
+        <div class="device">
+            <div class="device-header">
+                <div>
+                    <h2>{{ device.hostname }}</h2>
+                    <span class="device-vendor">{{ device.vendor }}</span>
+                </div>
+                <span class="device-ip">{{ device.ip }}</span>
+            </div>
+            {% if device.open_ports %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Protocole</th>
+                        <th>Service</th>
+                        <th>Version</th>
+                        <th>Risque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for port in device.open_ports %}
+                    <tr>
+                        <td><span class="port-badge">{{ port.port }}</span></td>
+                        <td>{{ port.protocol }}</td>
+                        <td>{{ port.service }}</td>
+                        <td>{{ port.version }}</td>
+                        <td><span class="risk-badge risk-{{ port.risk_level }}" title="{{ port.risk_explanation }}">{{ port.risk_level }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="no-ports">Aucun port ouvert detecte.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
